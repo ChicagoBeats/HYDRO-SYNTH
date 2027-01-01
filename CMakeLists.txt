@@ -1,15 +1,33 @@
 cmake_minimum_required(VERSION 3.22)
-project(HyrdoDigital VERSION 0.1.0)
+project(MultiverseX2 VERSION 2.0.0)
 set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
-add_compile_definitions(_WIN32_WINNT=0x0601 WINVER=0x0601)
+if(WIN32)
+    set(MVX_VIDEO_DEFAULT ON)
+else()
+    set(MVX_VIDEO_DEFAULT OFF)
+endif()
+option(MVX_VIDEO "Enable video playback on the stage strip" ${MVX_VIDEO_DEFAULT})
 include(FetchContent)
+# JUCE 7.0.12: last JUCE line targeting older Windows (JUCE 8 needs Win10+)
 FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 7.0.12)
 FetchContent_MakeAvailable(JUCE)
-juce_add_plugin(HyrdoDigital PRODUCT_NAME "Hyrdo Digital" COMPANY_NAME "Hyrdo"
-  PLUGIN_MANUFACTURER_CODE Hyrd PLUGIN_CODE Hd01 FORMATS VST3
-  IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE VST3_CATEGORIES Instrument Synth)
-juce_generate_juce_header(HyrdoDigital)
-target_sources(HyrdoDigital PRIVATE Source/Plugin.cpp)
-target_compile_definitions(HyrdoDigital PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0 JUCE_VST3_CAN_REPLACE_VST2=0)
-target_link_libraries(HyrdoDigital PRIVATE juce::juce_audio_utils juce::juce_dsp PUBLIC juce::juce_recommended_config_flags)
+juce_add_binary_data(MvxPresets SOURCES Assets/presets.tsv.gz Assets/hydroskin.png)
+set_target_properties(MvxPresets PROPERTIES POSITION_INDEPENDENT_CODE TRUE)
+juce_add_plugin(MultiverseX2
+    COMPANY_NAME "Hazel Bandz" PLUGIN_MANUFACTURER_CODE HzBz PLUGIN_CODE HyDg
+    FORMATS VST3 Standalone PRODUCT_NAME "Hyrdo Digital"
+    IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE COPY_PLUGIN_AFTER_BUILD FALSE)
+target_sources(MultiverseX2 PRIVATE Source/PluginProcessor.cpp Source/PluginEditor.cpp
+    Source/Vfx.cpp Source/VfxScenes.cpp Source/Wavetables.cpp Source/VfxCyma.cpp)
+target_compile_definitions(MultiverseX2 PUBLIC JUCE_WEB_BROWSER=0 JUCE_USE_CURL=0
+    JUCE_VST3_CAN_REPLACE_VST2=0 JUCE_DISPLAY_SPLASH_SCREEN=0 _WIN32_WINNT=0x0601)
+target_link_libraries(MultiverseX2 PRIVATE juce::juce_audio_utils juce::juce_dsp MvxPresets
+    PUBLIC juce::juce_recommended_config_flags juce::juce_recommended_warning_flags)
+if(MVX_VIDEO)
+    target_compile_definitions(MultiverseX2 PUBLIC MVX_VIDEO=1 JUCE_DIRECTSHOW=1)
+    target_link_libraries(MultiverseX2 PRIVATE juce::juce_video)
+else()
+    target_compile_definitions(MultiverseX2 PUBLIC MVX_VIDEO=0)
+endif()
