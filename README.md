@@ -7,13 +7,13 @@ No XY morph.
 ## Build on GitHub (no local setup)
 1. Create a new GitHub repository (any name, e.g. `MultiverseX-2`).
 2. Upload **everything in this folder** to the repo — keep the `.github` folder exactly as-is
-   (upload the contents, not the outer folder, so `CMakeLists.txt` sits at the repo root).
+   (unzip first, then upload the contents so `CMakeLists.txt` sits at the repo root).
 3. Open the repo's **Actions** tab → **Build VST3** → **Run workflow** (it also runs on push).
 4. Wait for the green check, open the run, download the artifact:
-   - `MultiverseX-2-VST3-x64` (64-bit Windows, use this one normally)
-   - `MultiverseX-2-VST3-Win32` (32-bit)
-5. Unzip it. Copy **`MultiverseX 2.vst3`** to `C:\Program Files\Common Files\VST3\`
-6. Rescan plugins in your DAW. Or run **`MultiverseX 2.exe`** (Standalone) first to test without a DAW.
+   - `Hyrdo-Digital-VST3-x64` (64-bit Windows, use this one normally)
+   - `Hyrdo-Digital-VST3-Win32` (32-bit)
+5. Unzip it. Copy **`Hyrdo Digital.vst3`** to `C:\Program Files\Common Files\VST3\`
+6. Rescan plugins in your DAW. Or run **`Hyrdo Digital.exe`** (Standalone) first to test without a DAW.
 
 If the build fails, open the failed step / "Show errors" and send that log back.
 
@@ -58,3 +58,7 @@ Windows runner. Not yet tested on a real Windows 7/8 machine — if it fails to 
 Settings/skins/media are remembered in `Documents\Hazel Bandz\MultiverseX 2\`.
 
 Original code by Hazel Bandz. No third-party samples, presets, artwork or branding.
+
+## Browser version
+Open `browser/hyrdo-digital.html`. Preset libraries are in `browser/preset_libraries/`.
+It has the newest engines, including MultiverseX. The VST3 build does not include the HTML-only engine ports.
