@@ -1,0 +1,16 @@
+name: Build VST3
+on: [push, workflow_dispatch]
+jobs:
+  win:
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix: { arch: [x64, Win32] }
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -S . -B build -A ${{ matrix.arch }}
+      - run: cmake --build build --config Release --parallel
+      - uses: actions/upload-artifact@v4
+        with:
+          name: HyrdoDigital-${{ matrix.arch }}
+          path: build/HyrdoDigital_artefacts/Release/VST3
