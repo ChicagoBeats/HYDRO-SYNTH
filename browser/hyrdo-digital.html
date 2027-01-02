@@ -15,6 +15,15 @@ button,select,input{font:inherit;background:#27313d;color:#eee;border:1px solid 
 .cols{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}#kb{left:244px;top:916px;width:1280px;height:220px;border-top:6px solid #b3261e;touch-action:none}
 .w,.b{position:absolute;top:0;border:1px solid #000;border-radius:0 0 5px 5px}.w{height:214px;background:linear-gradient(#cfd6dc,#fff 85%,#aab)}.b{height:130px;width:27px;background:#151a20;z-index:2}.w.on,.b.on{background:var(--a)}
 .m{position:absolute;z-index:8;cursor:move;touch-action:none}.m>*{width:100%;pointer-events:none;display:block}#bgm{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35;pointer-events:none}
+#scr{padding:0;background:#0b1118!important;overflow:hidden}#scr>div:not(.list):not(.a){display:flex;gap:6px;padding:8px}#scr input{flex:1;width:auto!important;min-width:0}
+#scr .list{top:54px;height:272px;font-size:15px;background:#070b10e6;border:1px solid #ffffff26;border-radius:8px;scrollbar-gutter:stable}
+#cats{left:8px!important;width:222px!important}#pres{left:238px!important;width:452px!important}
+#scr .list div{padding:0 10px;line-height:28px;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #ffffff0d}#scr .list div:hover{background:#ffffff1a}#scr .list .on{background:var(--a)!important;color:#000;font-weight:bold}
+#scr .list::-webkit-scrollbar{width:14px}#scr .list::-webkit-scrollbar-track{background:#111923}#scr .list::-webkit-scrollbar-thumb{background:var(--a);border:3px solid #111923;border-radius:8px;min-height:48px}
+@supports not selector(::-webkit-scrollbar){#scr .list{scrollbar-color:var(--a) #111923}}
+#pfoot{top:334px!important;left:8px!important;width:682px;display:flex;flex-wrap:nowrap;gap:4px;white-space:nowrap}#pfoot button{padding:7px 8px}
+#scr.big{opacity:1!important;backdrop-filter:none;left:24px!important;top:94px!important;width:1504px!important;height:810px!important;z-index:4}#scr.big .list{height:690px;font-size:18px}#scr.big .list div{line-height:34px}
+#scr.big #cats{width:390px!important}#scr.big #pres{left:406px!important;width:1072px!important}#scr.big #pfoot{top:754px!important;width:1470px}
 </style></head><body><div id="wrap"><div id="s"></div></div><script>
 let C,out,lp,dl,dg,fb,sh,rv,rg,mx=false,voices=16;
 const IG=(()=>{function render(p,note,sr){const[e,det,cut,res,env,A,D,Su,R,m]=p,f=440*2**((note-69)/12),n=Math.floor(sr*(e==5?.8:6)),b=new Float32Array(n),ph=[...Array(7)].map(Math.random),rnd=()=>Math.random()*2-1,sn=x=>Math.sin(6.283185307*x),len=Math.min(8191,Math.max(2,Math.floor(sr/f))),ks=Array.from({length:len},rnd),z=[0,0,0,0];let pos=0,last=0;const inc=[],blep=(p,d)=>{if(p<d){const x=p/d;return x+x-x*x-1}if(p>1-d){const x=(p-1)/d;return x*x+x+x+1}return 0};
@@ -136,10 +145,11 @@ let undo={};const ks_=()=>[...document.querySelectorAll('#main>.p .k')];
 // screen
 const sc=at(el('div','p'),418,94,716,390);sc.style.border='9px solid #05090c';
 const bar=el('div','','',sc),cl=at(el('div','list','',sc),8,56,250),pl=at(el('div','list','',sc),268,56,420),foot=at(el('div','a','',sc),8,296);
+sc.id='scr';cl.id='cats';pl.id='pres';foot.id='pfoot';
 const BY=[];let prev=false;try{prev=localStorage.hyPrev=='1'}catch(e){}let tab='p',cat=0,list=[],idx=0,shown=0,cur={c:'Piano',n:'Grand Piano'};
 const cats=()=>tab=='p'?D.c:['One Shots'];
 const tp=btn('PRESETS',()=>setTab('p'),bar),to=btn('ONE SHOTS',()=>setTab('o'),bar);
-btn('MATRIX',()=>show('#layer'),bar);btn('COMBI',()=>mvx.click(),bar);const q=el('input','','',bar);q.placeholder='Search '+D.p.length.toLocaleString()+'+ presets';q.style.width='300px';q.oninput=()=>fill();
+btn('MATRIX',()=>show('#layer'),bar);btn('COMBI',()=>mvx.click(),bar);btn('BIG VIEW',b=>{b.textContent=sc.classList.toggle('big')?'SMALL VIEW':'BIG VIEW'},bar);const q=el('input','','',bar);q.placeholder='Search '+D.p.length.toLocaleString()+'+ presets';q.style.width='300px';q.oninput=()=>fill();
 const imp=el('input','','',foot);imp.type='file';imp.accept='audio/*';imp.style.display='none';
 function setTab(t){tab=t;cat=0;tp.classList.toggle('on',t=='p');to.classList.toggle('on',t=='o');cl.innerHTML='';drawCats();fill()}
 function drawCats(){cl.innerHTML='';const names=tab=='o'?['One Shots']:[...ROWS,...TY.map(t=>t[0])];names.forEach((c,i)=>{if(tab=='p'&&i==ROWS.length){const h=el('div','','— Your other libraries —',cl);h.style.color='var(--h)'}const d=el('div','',c,cl);d.dataset.i=i;d.title=c;d.onclick=()=>{cat=i;q.value='';fill()}})}
